@@ -1,0 +1,17 @@
+{
+  "schema": "VGS-004",
+  "version": "1.0.0-draft",
+  "product_id": "VKLM-SOVEREIGN-001",
+  "entries": [
+    {
+      "id": "VKLM-EVD-001",
+      "claim_id": "VKLM-CAP-001",
+      "status": "IMPLEMENTED",
+      "evidence_type": "TEST_REPORT",
+      "summary": "tsc --noEmit (0 errors), vite build succeeded, live browser load at http://localhost:3000/ returned 41/41 HTTP 200 with 0 console errors and clean 0-file idle state.",
+      "environment": "Windows / Node.js / Vite 6.4.3 / Browser",
+      "test_date": "2026-12-22",
+      "independent_verification": false
+    }
+  ]
+}

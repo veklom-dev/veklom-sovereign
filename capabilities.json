@@ -1,0 +1,31 @@
+{
+  "schema": "VGS-004",
+  "version": "1.0.0-draft",
+  "product_id": "VKLM-SOVEREIGN-001",
+  "entries": [
+    {
+      "id": "VKLM-CAP-001",
+      "name": "Live GitHub Repo Tree Scan",
+      "status": "IMPLEMENTED",
+      "evidence_ids": ["VKLM-EVD-001"]
+    },
+    {
+      "id": "VKLM-CAP-002",
+      "name": "Fail-Closed Web Crypto Governance",
+      "status": "IMPLEMENTED",
+      "evidence_ids": ["VKLM-EVD-001"]
+    },
+    {
+      "id": "VKLM-CAP-003",
+      "name": "Seqlock 64B/128B Ring-Buffer Telemetry",
+      "status": "IMPLEMENTED",
+      "evidence_ids": ["VKLM-EVD-001"]
+    },
+    {
+      "id": "VKLM-CAP-004",
+      "name": "Independent Third-Party Verification",
+      "status": "PLANNED",
+      "evidence_ids": []
+    }
+  ]
+}

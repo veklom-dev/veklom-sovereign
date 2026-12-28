@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veklom.com/schemas/vgs-004/veklom.schema.json",
+  "title": "VEKLOM Corporate Repository Manifest (VGS-004)",
+  "type": "object",
+  "required": [
+    "schema",
+    "organization",
+    "product",
+    "repository",
+    "capabilities",
+    "limitations",
+    "verification",
+    "licensing",
+    "governance",
+    "legal",
+    "manifest"
+  ],
+  "properties": {
+    "schema": {
+      "type": "object",
+      "required": ["id", "version", "manifest_type", "visibility", "validation_status"],
+      "properties": {
+        "id": { "const": "VGS-004" },
+        "version": { "type": "string" },
+        "manifest_type": { "const": "corporate-product" },
+        "visibility": { "enum": ["public", "internal", "restricted"] },
+        "validation_status": { "enum": ["PENDING", "PASSED", "FAILED"] },
+        "last_reviewed": { "type": ["string", "null"] }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "required": ["legal_name", "brand_name", "jurisdiction", "governing_statute", "website"],
+      "properties": {
+        "legal_name": { "type": "string" },
+        "brand_name": { "type": "string" },
+        "jurisdiction": { "type": "string" },
+        "governing_statute": { "type": "string" },
+        "website": { "type": "string", "format": "uri" }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": ["id", "name", "slug", "summary", "version", "development_status", "commercial_status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^VKLM-" },
+        "development_status": {
+          "enum": ["VERIFIED", "IMPLEMENTED", "EXPERIMENTAL", "PLANNED", "RESTRICTED", "DEPRECATED"]
+        },
+        "commercial_status": {
+          "enum": ["RESEARCH", "PREVIEW", "PILOT", "AVAILABLE", "DEPRECATED"]
+        }
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "required": ["license_status", "rights_granted_by_manifest"],
+      "properties": {
+        "rights_granted_by_manifest": { "const": false }
+      }
+    }
+  }
+}

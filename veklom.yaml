@@ -1,0 +1,93 @@
+schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  manifest_type: "corporate-product"
+  visibility: "public"
+  validation_status: "PENDING"
+  last_reviewed: "2026-12-28"
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "CA"
+  province: "ON"
+  governing_statute: "Canada Business Corporations Act"
+  incorporation:
+    status: "REPORTED"
+    corporation_number: null
+    verification_status: "PENDING"
+    evidence_reference: null
+  website: "https://veklom.com"
+  tagline: "Where Cloud Meets Its Private Side."
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-SOVEREIGN-001"
+  name: "VEKLOM Sovereign (Repo Risk Gate)"
+  slug: "veklom-sovereign"
+  division: null
+  category: "Repository Risk Governance Workbench"
+  summary: "Client-side React/TypeScript workbench for live GitHub repository tree risk scanning and Web Crypto governance verification."
+  version: "0.0.0"
+  development_status: "EXPERIMENTAL"
+  commercial_status: "RESEARCH"
+  canonical_url: "https://veklom.com"
+  documentation_url: "README.md"
+
+repository:
+  id: "VKLM-REPO-SOVEREIGN-001"
+  name: "veklom-sovereign"
+  url: null
+  classification: "SOURCE"
+  visibility: "PUBLIC"
+  implementation_access: "PUBLIC"
+  source_code_included: true
+  binaries_included: false
+  default_branch: "main"
+
+capabilities:
+  registry: "capabilities.json"
+limitations:
+  registry: "limitations.json"
+verification:
+  overall_status: "PENDING"
+  evidence_registry: "evidence.json"
+
+licensing:
+  license_status: "PENDING_REVIEW"
+  license_identifier: null
+  rights_granted_by_manifest: false
+
+governance:
+  corporate_standard: "VGS-004"
+  compliance_level: "DRAFT"
+  approvals:
+    technical: "PENDING"
+    security: "PENDING"
+    legal: "PENDING"
+    corporate: "PENDING"
+
+legal:
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+  legal_advice_provided: false
+  copyright:
+    year: 2026
+    verified_rights_holder: null
+    notice: "Copyright ownership pending verification."
+  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
+
+manifest:
+  version: "1.0.0-draft"
+  generated_at: "2026-12-28T19:33:00Z"
+  updated_at: "2026-12-28T19:33:00Z"
+  source_of_truth: "CORPORATE_REGISTRY"
+  approved_for_publication: false
+  validation:
+    schema_passed: false
+    links_passed: false
+    claims_passed: false
+    ip_review_passed: false
+    security_review_passed: false

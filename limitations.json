@@ -1,0 +1,28 @@
+{
+  "schema": "VGS-004",
+  "version": "1.0.0-draft",
+  "product_id": "VKLM-SOVEREIGN-001",
+  "entries": [
+    {
+      "id": "VKLM-LIM-001",
+      "description": "Unauthenticated GitHub API rate limits apply to browser-side repo scans.",
+      "impact": "Repeated scans may return HTTP 403 rate-limit errors.",
+      "mitigation": "Surface API error transparently without mock fallback.",
+      "status": "OPEN"
+    },
+    {
+      "id": "VKLM-LIM-002",
+      "description": "WAL fault-barrier state machine runs in browser memory only.",
+      "impact": "State resets on page reload.",
+      "mitigation": "Documented as client-side workbench scope.",
+      "status": "OPEN"
+    },
+    {
+      "id": "VKLM-LIM-003",
+      "description": "No backend or Cloudflare Worker bindings configured yet.",
+      "impact": "Static SPA only.",
+      "mitigation": "Add wrangler.jsonc or cloudflare.config.ts when deploying to Workers.",
+      "status": "OPEN"
+    }
+  ]
+}
