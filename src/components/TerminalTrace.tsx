@@ -9,9 +9,9 @@ import {
   FileCode,
   Settings,
   CheckCircle,
-  AlertCircle,
-  Loader2
+  AlertCircle
 } from 'lucide-react';
+import { VeklomActivityCue } from '../kit/VeklomEcosystemKit';
 
 interface TerminalTraceProps {
   events: TerminalEvent[];
@@ -195,9 +195,9 @@ export const TerminalTrace: React.FC<TerminalTraceProps> = ({
               let statusDot = <div className="w-1.5 h-1.5 rounded-full bg-neutral-800" />;
 
               if (isCurrent) {
-                cellStyle = "border-[#FF6B00]/80 bg-[#FF6B00]/10 text-[#FF6B00] shadow-[0_0_8px_rgba(255,107,0,0.15)] animate-pulse font-bold";
+                cellStyle = "border-[#FF6B00]/80 bg-[#FF6B00]/10 text-[#FF6B00] shadow-[0_0_8px_rgba(255,107,0,0.15)] font-bold";
                 statusLabel = "SCANNING";
-                statusDot = <Loader2 className="w-2.5 h-2.5 text-[#FF6B00] animate-spin" />;
+                statusDot = <VeklomActivityCue kind="execution" condition="active" size={12} showCaption={false} />;
               } else if (isPast) {
                 if (hasFailure) {
                   cellStyle = "border-red-500/40 bg-red-950/20 text-red-400 font-bold";
@@ -307,9 +307,9 @@ export const TerminalTrace: React.FC<TerminalTraceProps> = ({
 
         {/* Floating animated loading line */}
         {isScanning && (
-          <div className="flex items-center text-white text-[11px] space-x-1 pl-1 pt-2">
-            <span className="animate-spin text-[#FF6B00]">✦</span>
-            <span className="font-mono text-[#FF6B00] tracking-wider uppercase animate-pulse">Scanning file tree components...</span>
+          <div className="flex items-center text-white text-[11px] space-x-2 pl-1 pt-2">
+            <VeklomActivityCue kind="execution" condition="active" size={14} showCaption={false} />
+            <span className="font-mono text-[#FF6B00] tracking-wider uppercase">Scanning file tree components...</span>
           </div>
         )}
 

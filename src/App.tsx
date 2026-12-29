@@ -42,6 +42,12 @@ import { SpatialStage } from './components/SpatialStage';
 import { FloatingCommandDock, StageContextMenu } from './components/StageDockAndMenu';
 import { OnboardingDrawer } from './components/OnboardingDrawer';
 import {
+  VeklomActivityCue,
+  VeklomEcosystemHeader,
+  VeklomEcosystemSections,
+  useVeklomLocale,
+} from './kit/VeklomEcosystemKit';
+import {
   Layers,
   MessageSquare,
   OctagonAlert,
@@ -144,6 +150,9 @@ const DEFAULT_WIRES: BusWire[] = [
 const LAYOUT_KEY = 'veklom_stage_layout_v4';
 
 export default function App() {
+  const [locale] = useVeklomLocale();
+  const [edgeSealMsg, setEdgeSealMsg] = useState<string>('Ready');
+  const [edgeCueCondition, setEdgeCueCondition] = useState<'present' | 'active' | 'verified' | 'failed'>('present');
   const [repoUrl, setRepoUrl] = useState('https://github.com/veklom-ai/core-kernel');
   const [errorText, setErrorText] = useState('');
   const [eStopActive, setEStopActive] = useState(false);
@@ -928,10 +937,74 @@ export default function App() {
 
   const isBusy = scanState.status === 'fetching' || scanState.status === 'scanning' || scanState.status === 'awaiting_decision';
 
+  const verifySovereignEdgeSeal = async () => {
+    setEdgeCueCondition('active');
+    setEdgeSealMsg(locale === 'fr-CA' ? 'Vérification Edge...' : 'Verifying on Edge...');
+    try {
+      const res = await fetch('https://vgpu.veklom.com/api/v1/fabric/offload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: [
+            {
+              id: `sovereign-${scanState.run_id}`,
+              payloadText: `VEKLOM_SOVEREIGN::REPO=${repoUrl}::RISK=${scanState.risk_level}::EPOCH=${systemEpoch}`,
+              windowSize: 64,
+            },
+          ],
+        }),
+      });
+      const data = await res.json();
+      setEdgeCueCondition(res.ok ? 'verified' : 'failed');
+      setEdgeSealMsg(`HTTP ${res.status} · ${String(data?.items?.[0]?.digest ?? data?.digest ?? 'verified').slice(0, 22)}...`);
+    } catch (err) {
+      setEdgeCueCondition('failed');
+      setEdgeSealMsg(`Edge error: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0e13] text-slate-100 font-sans">
+    <div className="min-h-screen flex flex-col bg-[#0b0e13] text-slate-100 font-sans overflow-x-hidden">
+      <VeklomEcosystemHeader
+        activeProduct="sovereign"
+        productLabel="Sovereign"
+        primaryCtaHref="#sovereign-stage"
+        primaryCtaLabel={locale === 'fr-CA' ? 'Portail de risque ↓' : 'Repo Risk Gate ↓'}
+      />
+
+      <section className="border-b border-orange-500/20 bg-[#0B1219] px-6 py-4">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-wider text-orange-400">
+              {locale === 'fr-CA'
+                ? 'VEKLOM INC. · LCSA #1846466-9 · PORTAIL DE RISQUE ET COFFRE SOUVERAIN'
+                : 'VEKLOM INC. · CBCA #1846466-9 · SOVEREIGN WORKSPACE & REPO RISK GATE'}
+            </div>
+            <h1 className="mt-1 text-lg font-bold text-white">
+              {locale === 'fr-CA'
+                ? 'Veklom Sovereign — Inspection statique, coffre à cartouches RCPT et arrêt E-STOP 423'
+                : 'Veklom Sovereign — Repo Risk Gate, RCPT Cartridge Vault & HTTP 423 E-Stop'}
+            </h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <VeklomActivityCue kind="authority" condition={edgeCueCondition} liveness="healthy" showToken domain="SOVEREIGN" />
+            <button
+              type="button"
+              onClick={() => void verifySovereignEdgeSeal()}
+              className="rounded-lg border border-orange-400/40 bg-orange-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-orange-200 hover:bg-orange-500/25"
+            >
+              {locale === 'fr-CA' ? 'Sceller sur Cloudflare Edge' : 'Seal Audit on Edge'}
+            </button>
+            <span className="rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 font-mono text-xs text-slate-300">
+              {edgeSealMsg}
+            </span>
+          </div>
+        </div>
+      </section>
+
       {/* Compact Top Bar (minimal Veklom logo + repo gate + Zone 1 E-STOP) */}
-      <header className="sticky top-0 z-40 bg-[#090d14]/95 backdrop-blur-md border-b border-slate-800 px-3 sm:px-5 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
+      <div id="sovereign-stage">
+      <header className="relative z-30 bg-[#090d14]/95 border-b border-slate-800 px-3 sm:px-5 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 shrink-0">
           <svg viewBox="0 0 100 100" className="w-5 h-5 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M 22 25 L 50 80 L 78 25" stroke="#FF6B00" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
@@ -987,7 +1060,7 @@ export default function App() {
           >
             {scanState.status === 'fetching' || scanState.status === 'scanning' ? (
               <>
-                <RefreshCw className="w-3 h-3 animate-spin" />
+                <VeklomActivityCue kind="execution" condition="active" size={14} showCaption={false} />
                 <span>Scanning</span>
               </>
             ) : (
@@ -1153,6 +1226,16 @@ export default function App() {
         isOpen={isModalOpen}
         finding={activeInterceptedFinding}
         onDecision={handleOperatorDecision}
+      />
+      </div>
+
+      <VeklomEcosystemSections
+        activeProduct="sovereign"
+        productLabel="Sovereign"
+        repo="veklom-sovereign"
+        packageName="veklom-sovereign · sovereign.veklom.com"
+        cliCommand="git clone https://github.com/veklom-dev/veklom-sovereign.git"
+        quickstartCmd="npm install && npm run build"
       />
     </div>
   );
