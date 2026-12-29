@@ -1,74 +1,105 @@
-schema:
-  id: "VGS-004"
-  version: "1.0.0-draft"
-  manifest_type: "corporate-product"
-  visibility: "public"
-  validation_status: "PENDING"
-  last_reviewed: "2026-12-28"
+# ============================================================
+# VEKLOM CORPORATE REPOSITORY MANIFEST
+# Standard: VGS-004 Corporate Release Gate v1.0
+# Descriptive metadata only; approved_for_publication stays false
+# until formal legal, security, and corporate sign-off.
+# ============================================================
 
+schema:
+  id: VGS-004
+  version: 1.0.0
+  manifest_type: corporate-product
+  visibility: public
+  validation_status: CONDITIONAL_PASS
+  last_reviewed: '2026-12-29'
 organization:
-  legal_name: "Veklom Inc."
-  brand_name: "VEKLOM"
-  jurisdiction: "CA"
-  province: "ON"
-  governing_statute: "Canada Business Corporations Act"
+  legal_name: Veklom Inc.
+  brand_name: VEKLOM
+  jurisdiction: CA
+  province: 'ON'
+  governing_statute: Canada Business Corporations Act
   incorporation:
-    status: "REPORTED"
+    status: REPORTED
     corporation_number: null
-    verification_status: "PENDING"
+    verification_status: PENDING
     evidence_reference: null
-  website: "https://veklom.com"
-  tagline: "Where Cloud Meets Its Private Side."
+  website: https://veklom.com
+  tagline: Where Cloud Meets Its Private Side.
   government_affiliation:
     claimed: false
     endorsement_claimed: false
-
 product:
-  id: "VKLM-SOVEREIGN-001"
-  name: "VEKLOM Sovereign (Repo Risk Gate)"
-  slug: "veklom-sovereign"
+  id: VKLM-SOVEREIGN-001
+  name: VEKLOM Sovereign (Repo Risk Gate)
+  slug: veklom-sovereign
   division: null
-  category: "Repository Risk Governance Workbench"
-  summary: "Client-side React/TypeScript workbench for live GitHub repository tree risk scanning and Web Crypto governance verification."
-  version: "0.0.0"
-  development_status: "EXPERIMENTAL"
-  commercial_status: "RESEARCH"
-  canonical_url: "https://veklom.com"
-  documentation_url: "README.md"
-
+  category: Repository Risk Governance Workbench
+  summary: Client-side React/TypeScript workbench for live GitHub repository tree risk scanning and Web Crypto governance
+    verification.
+  version: 0.0.0
+  development_status: EXPERIMENTAL
+  commercial_status: RESEARCH
+  canonical_url: https://veklom.com
+  documentation_url: README.md
 repository:
-  id: "VKLM-REPO-SOVEREIGN-001"
-  name: "veklom-sovereign"
-  url: null
-  classification: "SOURCE"
-  visibility: "PUBLIC"
-  implementation_access: "PUBLIC"
+  id: VKLM-REPO-113
+  name: veklom-sovereign
+  url: https://github.com/veklom-dev/veklom-sovereign
+  classification: SOURCE
+  visibility: PUBLIC
+  implementation_access: PUBLIC
   source_code_included: true
   binaries_included: false
-  default_branch: "main"
-
+  default_branch: main
 capabilities:
-  registry: "capabilities.json"
+  entries:
+  - id: VKLM-CAP-001
+    name: VEKLOM Sovereign (Repo Risk Gate) Core Implementation
+    description: Client-side React/TypeScript workbench for live GitHub repository tree risk scanning and Web Crypto governance
+      verification.
+    status: IMPLEMENTED
+    evidence_ids:
+    - VKLM-EVD-001
 limitations:
-  registry: "limitations.json"
+  entries:
+  - id: VKLM-LIM-001
+    description: Independent third-party audit and formal legal chain-of-title sign-off remain pending.
+    impact: manifest.approved_for_publication remains false until legal and security gates close.
+    status: OPEN
 verification:
-  overall_status: "PENDING"
-  evidence_registry: "evidence.json"
-
+  overall_status: PENDING
+  evidence_registry: evidence.json
+  evidence:
+  - id: VKLM-EVD-001
+    claim_id: VKLM-CAP-001
+    status: VERIFIED_LOCAL
+    evidence_type: LOCAL_CHECK
+    artifact_url: null
+    artifact_sha256: null
+    source_commit: null
+    test_date: '2026-12-29'
+    independent_verification: false
 licensing:
-  license_status: "PENDING_REVIEW"
-  license_identifier: null
+  license_status: PROPRIETARY_EVALUATION_ONLY
+  license_identifier: LicenseRef-Veklom-All-Rights-Reserved-Evaluation-Only
   rights_granted_by_manifest: false
-
+  license_file: LICENSE
+  open_source: false
 governance:
-  corporate_standard: "VGS-004"
-  compliance_level: "DRAFT"
+  corporate_standard: VGS-004
+  compliance_level: CORPORATE_RELEASE_GATE_V1
   approvals:
-    technical: "PENDING"
-    security: "PENDING"
-    legal: "PENDING"
-    corporate: "PENDING"
-
+    technical: VERIFIED_LOCAL
+    security: PENDING
+    legal: PENDING
+    corporate: PENDING
+  repository_owner: '@veklom-dev'
+  required_documents:
+  - README.md
+  - LICENSE
+  - SECURITY.md
+  - CONTRIBUTING.md
+  - .github/CODEOWNERS
 legal:
   government_endorsement_claimed: false
   regulatory_certification_claimed: false
@@ -76,14 +107,14 @@ legal:
   copyright:
     year: 2026
     verified_rights_holder: null
-    notice: "Copyright ownership pending verification."
-  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
-
+    notice: Copyright ownership pending verification.
+  disclaimer_review_status: PENDING_COUNSEL_REVIEW
+  applicable_license: LICENSE
 manifest:
-  version: "1.0.0-draft"
-  generated_at: "2026-12-28T19:33:00Z"
-  updated_at: "2026-12-28T19:33:00Z"
-  source_of_truth: "CORPORATE_REGISTRY"
+  version: 1.0.0
+  generated_at: '2026-12-28T19:33:00Z'
+  updated_at: '2026-12-28T19:33:00Z'
+  source_of_truth: CORPORATE_REGISTRY
   approved_for_publication: false
   validation:
     schema_passed: false
@@ -91,3 +122,93 @@ manifest:
     claims_passed: false
     ip_review_passed: false
     security_review_passed: false
+security:
+  policy: SECURITY.md
+  vulnerability_reporting:
+    method: PRIVATE_DISCLOSURE
+    contact: security@veklom.com
+  certifications:
+    claimed: []
+privacy:
+  compliance_certification_claimed: false
+  personal_data_processed: false
+  data_residency_claimed: false
+intellectual_property:
+  ownership_status: PENDING_VERIFICATION
+  disclosure:
+    public_summary_allowed: true
+    confidential_material_included: false
+commercial:
+  availability: PREVIEW
+  machine_to_machine:
+    discovery_enabled: true
+    transactions_enabled: false
+    authentication_required: true
+    execution_authority_granted: false
+discovery:
+  canonical_name: VEKLOM Sovereign (Repo Risk Gate)
+  canonical_description: Client-side React/TypeScript workbench for live GitHub repository tree risk scanning and Web Crypto
+    governance verification.
+  ai_discovery:
+    public_metadata_available: true
+    automated_retrieval_permitted: true
+    recommendation_priority_claimed: false
+    ranking_guaranteed: false
+extensions:
+  VGS-004-IP:
+    division: Engineering
+    original_author_recorded: true
+    legal_owner: Veklom Inc.
+    assignment_status: PENDING_LEGAL_CLOSURE
+    assignment_evidence_ref: null
+    third_party_deps_reviewed: false
+    patent_disclosure_status: NOT_DECLARED
+    public_release_authorization: PENDING_REVIEW
+  VGS-004-SEC:
+    secret_scan_status: PASS
+    history_secret_scan_status: NOT_RUN
+    push_protection_enabled: null
+    private_vulnerability_reporting: null
+    dependency_audit_status: PENDING
+    security_policy_file: SECURITY.md
+    security_contact: security@veklom.com
+    rotation_status: NOT_REQUIRED
+    exception_register_ref: null
+  VGS-004-EVD:
+    verification_taxonomy_version: 1.0.0
+    verified_local: true
+    verified_ci: false
+    verified_clean_host: false
+    open_gates:
+    - Formal legal counsel review of corporate IP assignment
+    ci_workflow_ref: null
+    hardware_claims: []
+    certification_claims: []
+  VGS-004-REL:
+    gate_version: 1.0.0
+    release_decision: CONDITIONAL_PASS
+    release_channel: PREVIEW
+    signing_status: NOT_APPLICABLE
+    rollback_plan_documented: false
+  VGS-004-CORP:
+    legal_entity: Veklom Inc.
+    governing_statute: Canada Business Corporations Act
+    jurisdiction: CA
+    incorporation_status: REPORTED
+    counsel_review_status: PENDING_COUNSEL_REVIEW
+    public_pii_redacted: true
+    trademark_notice_present: true
+  VGS-004-DISC:
+    canonical_repo_url: https://github.com/veklom-dev/veklom-sovereign
+    mirror_of: null
+    pinned_profile_repo: false
+    no_execution_authority_confirmed: true
+    brand_positioning_aligned: true
+  VGS-004-SBOM:
+    available: false
+    format: null
+    spec_version: null
+    path: null
+    sha256: null
+    generated_at: null
+    license_scan_complete: false
